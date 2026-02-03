@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 
@@ -18,14 +19,16 @@ class _EditNotePageState extends State<EditNotePage> {
   @override
   void initState() {
     super.initState();
-    controller = TextEditingController(text: widget.note); // OLD VALUE
+    String Text = widget.note.split('\n')[0];
+    controller = TextEditingController(text: Text); // OLD VALUE
   }
 
   Future<void> updateNote() async {
     final prefs = await SharedPreferences.getInstance();
     List<String> notes = prefs.getStringList('notes') ?? [];
+    String editdateTime = DateFormat('dd-mm-yyyy hh:mm a').format(DateTime.now());
 
-    notes[widget.index] = controller.text; // EDIT HERE
+    notes[widget.index] = "${controller.text}\n$editdateTime"; // EDIT HERE
 
     await prefs.setStringList('notes', notes);
     Navigator.pop(context, true);

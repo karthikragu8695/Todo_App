@@ -15,6 +15,7 @@ class MyHomePage extends StatefulWidget {
 
 class _MyWidgetState extends State<MyHomePage> {
   List<String> notes = [];
+  int count = 0 ;
 
 
   @override
@@ -73,8 +74,17 @@ class _MyWidgetState extends State<MyHomePage> {
             child: Card(
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: ListTile(
-                  title: Text(notes[index]),
+                child:
+                 ListTile(
+  title: Text(
+    notes[index].split('\n')[0], // note text
+    style: TextStyle(fontWeight: FontWeight.bold),
+  ),
+  subtitle: Text(
+    notes[index].split('\n').last, // date time
+    style: TextStyle(fontSize: 12, color: Colors.grey),
+  ),
+
                   trailing: Row(
                       mainAxisSize:MainAxisSize.min,
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:intl/intl.dart';
 
 class AddNotePage extends StatelessWidget {
   final TextEditingController controller = TextEditingController();
@@ -9,9 +10,10 @@ class AddNotePage extends StatelessWidget {
   Future <void> saveNote(String Text)async{
     final prefs = await SharedPreferences.getInstance();
     List<String> notes = prefs.getStringList('notes',)??[];
+    String dateTime = DateFormat('dd-mm-yyyy hh:mm a').format(DateTime.now());
     
-    notes.add(Text);
-    await prefs.setStringList('notes', notes);
+    notes.add("$Text\n$dateTime");
+    await prefs.setStringList("notes", notes);
   }
 
 
